@@ -1,0 +1,2 @@
+# Wixassist-bot
+wix
