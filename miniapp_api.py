@@ -13,6 +13,8 @@ import hashlib, hmac, json, os, sqlite3, time
 from contextlib import contextmanager
 from urllib.parse import parse_qsl
 from aiohttp import web
+from dotenv import load_dotenv
+load_dotenv("MINIAPP_ORIGIN.env")
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
 DB_PATH = os.getenv("DB_PATH", "bot.db")
