@@ -31,6 +31,7 @@ from aiogram.utils.keyboard import InlineKeyboardBuilder
 from dotenv import load_dotenv
 
 load_dotenv()
+load_dotenv("MINIAPP_ORIGIN.env")
 
 
 # ════════════════════ config ════════════════════
