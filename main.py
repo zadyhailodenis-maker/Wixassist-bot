@@ -32,6 +32,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 load_dotenv("MINIAPP_ORIGIN.env")
+
+
 # ════════════════════ config ════════════════════
 def _int(name, default=0):
     try:
@@ -41,7 +43,7 @@ def _int(name, default=0):
 
 
 class config:
-    BOT_TOKEN = os.getenv("BOT_TOKEN", "9065518468:AAF3xzbohjMZrFIDuTSHxTEe_uxTETUwFFM").strip()
+    BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
     OWNER_ID = _int("OWNER_ID", 6163657119)
     OWNER_USERNAME = os.getenv("OWNER_USERNAME", "wix1za").lstrip("@")
     BOT_NAME = "Wix Assistant"
@@ -74,6 +76,9 @@ class config:
 
     # Рефералка: награда пригласившему после покупки друга
     REF_DAYS = 3
+    REF_INVITE_COUNT = 3   # за каждых N приглашённых...
+    REF_INVITE_DAYS = 3    # ...столько дней премиума
+    REF_INVITE_CAP = 30    # друзей в месяц, за которых даётся награда
     REF_MIN_DAYS = 30      # покупка от N дней (навсегда тоже считается)
     REF_MONTH_CAP = 30     # максимум бонусных дней в месяц
 
@@ -581,6 +586,19 @@ reg("деньги", ["💸", "💸💸", "💰 Считаю деньги...", "�
                "💰💵 Деньги, деньги! 💵💰"], "premium")
 reg("босс", ["😎", "😎🕶", "👔 Включаю режим босса...", "👔 " + bar(50) + " 50%", "👔 " + bar(100) + " 100%",
              "💼😎 Режим босса активирован 💼"], "premium")
+
+# ───────────── ПРЕМИУМ: мемы ─────────────
+for _name, _frames in {
+    "кринж": ["😐", "😬", "😬 Фиксирую...", "📈 Кринж " + bar(50), "📈 Кринж " + bar(100), "💀 Уровень кринжа смертельный"],
+    "душнила": ["🙂", "😮‍💨", "🪟 Открываю окно...", "🥵 Всё равно душно", "🚨 Обнаружен душнила"],
+    "изи": ["🎮", "🎮 Катка...", "😎 Изи", "😎 Изи катка", "🏆 Изи катка, даже не вспотел"],
+    "слился": ["👀", "👀 Ждём ответ...", "🦗", "🦗🦗 Тишина...", "🏳️ Оппонент слился"],
+    "база": ["🤔", "🤔 Анализирую...", "📚 Сверяюсь с источниками...", "🗿 База"],
+    "заебал": ["🙂", "😐", "😤", "😤 Ты", "🤬 Ты заебал", "🤬 Ты заебал, честно 😂"],
+    "похуй": ["🤔", "🤔 Думаю...", "📊 Важность " + bar(10), "📊 Важность 0%", "🗿 Похуй"],
+    "нихуя": ["👀", "😳", "😳 Ни", "🤯 Нихуя себе", "🤯 Нихуя себе новости"],
+}.items():
+    reg(_name, _frames, "premium")
 
 # ───────────── Обычные (не анимации) команды ─────────────
 FUNCS = {
@@ -1248,6 +1266,17 @@ async def ref_reward(bot: Bot, buyer_id, plan_days):
     await notify(bot, ref, f"🎉 Твой друг купил подписку! Тебе начислено +{days} дн. премиума.")
 
 
+async def invite_reward(bot: Bot, ref):
+    """Награда за каждых REF_INVITE_COUNT новых друзей."""
+    total = await db_ref_count(ref)
+    month = await db_scalar("SELECT COUNT(*) FROM users WHERE referrer_id=? AND joined_at>?",
+                            (ref, int(time.time()) - 30 * 86400))
+    if not await db_get_user(ref) or total % config.REF_INVITE_COUNT or month > config.REF_INVITE_CAP:
+        return
+    await db_add_days(ref, config.REF_INVITE_DAYS)
+    await notify(bot, ref, f"🎉 Приглашено друзей: {total}. Тебе начислено +{config.REF_INVITE_DAYS} дн. премиума!")
+
+
 # ───── фоновые задачи ─────
 async def clock_loop(bot: Bot):
     while True:
@@ -1430,12 +1459,12 @@ def commands_text(page):
                 ".стиль формат 12|24\n.стиль эмодзи вкл|выкл\n.стиль место имя|фамилия\n\n"
                 "<b>Полезное</b>\n.рандом [от] [до] · .выбор [а, б, в] · .калк [пример] · .курс\n"
                 ".удалить [число] (до 10)\n\n"
-                "<b>О боте</b>\n.меню · .команды · .пинг · .профиль · .подписка · .промо [код] · .настройки · .сброс · .18 вкл|выкл")
+                "<b>О боте</b>\n.меню · .команды · .пинг · .профиль · .подписка · .промо [код] · .настройки · .сброс")
     return ("<b>🤤 Премиум-команды</b>\n\n"
             "<b>Романтика</b>\n.люблю · .ты мне нравишься · .тебе · .мы · .скучаю · .ревную · .выходи за меня · .секрет · "
             ".обними · .без тебя никак · .моя · .мой · .красотка · .красавчик\n\n"
-            "<b>18+ (сначала .18 вкл)</b>\n.писюн · .сиси · .хочу тебя · .ночь · .ты · .раком\n\n"
             "<b>Резкие</b>\n.иди нахуй (.нах) · .пиздец (.плачу)\n\n"
+            "<b>Мемы</b>\n.кринж · .душнила · .изи · .слился · .база · .заебал · .похуй · .нихуя\n\n"
             "<b>Продвинутые</b>\n.взлом [цель] · .вирус · .бомба · .волна [текст] · .гадание · .любовь [имя]\n"
             ".анимация кадр1|кадр2|... · .скорость [0.5–3]\n\n"
             "<b>Время (расширенное)</b>\n.стиль шрифт [название]\n.стиль шаблон [{имя} | {время}]\n.города [Киев, Токио]\n.пресет сохранить|загрузить|список|удалить [имя]\n\n"
@@ -1529,7 +1558,8 @@ def settings_text(user):
 def ref_text(uid):
     link = f"https://t.me/{state['username']}?start=ref_{uid}"
     return ("<b>🎁 Пригласить друга</b>\n\nТвоя ссылка:\n"
-            f"<code>{link}</code>\n\nДрузья получают пробный период. Когда друг купит подписку от "
+            f"<code>{link}</code>\n\nЗа каждых {config.REF_INVITE_COUNT} новых друзей: +{config.REF_INVITE_DAYS} дн. премиума.\n"
+            "Друзья получают пробный период. Когда друг купит подписку от "
             f"{config.REF_MIN_DAYS} дней, ты получишь +{config.REF_DAYS} дн. премиума "
             f"(не больше {config.REF_MONTH_CAP} дн. в месяц).")
 
@@ -1583,9 +1613,14 @@ async def cmd_start(m: Message, command: CommandObject, bot: Bot):
             ref = int(command.args[4:])
         except ValueError:
             pass
-    user, _ = await db_upsert_user(m.from_user, ref)
+    user, created = await db_upsert_user(m.from_user, ref)
     if user["banned"]:
         return
+    if created and user["referrer_id"]:
+        try:
+            await invite_reward(bot, user["referrer_id"])
+        except Exception:
+            log.exception("invite_reward")
     await send_menu(bot, m.chat.id, user)
 
 
