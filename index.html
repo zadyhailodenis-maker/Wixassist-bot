@@ -1,55 +1,202 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#050607"><title>Wix Assistant</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wix Assistant</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#050607;--panel:#101214;--panel2:#171a1c;--line:#252a2d;--text:#f4f6f7;--muted:#899195;--accent:#d7e0e2;--good:#8ed8b5;--bad:#ff9292}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#202629 0%,#090b0c 48%,var(--bg) 78%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button{font:inherit;color:inherit;border:0;cursor:pointer}.app{max-width:560px;margin:auto;padding:18px 16px 104px;opacity:0;transform:translateY(9px);transition:opacity .55s,transform .55s}.app.ready{opacity:1;transform:none}.top{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 23px}.brand{font-size:19px;font-weight:850;letter-spacing:-.6px}.brand span{color:#aeb9bd}.balance{background:#111516;border:1px solid var(--line);padding:10px 13px;border-radius:14px;font-weight:750}.hero{background:linear-gradient(135deg,#171c1e,#0d1011 72%);border:1px solid #30383a;border-radius:24px;padding:23px;margin-bottom:17px;position:relative;overflow:hidden;box-shadow:0 18px 55px #0007}.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #aab9bb18;border-radius:50%;right:-95px;top:-100px;box-shadow:0 0 0 22px #aab9bb08,0 0 0 48px #aab9bb05}.eyebrow{font-size:10px;color:#aab5b8;text-transform:uppercase;letter-spacing:2px;font-weight:800}.hero h1{font-size:27px;margin:11px 0 7px;letter-spacing:-.9px}.hero p{color:#a0aaad;margin:0 0 19px;line-height:1.5}.primary{background:#e1e7e8;color:#101415;border-radius:13px;padding:12px 16px;font-weight:800;transition:.2s}.primary:active,.buy:active{transform:scale(.97)}.primary:disabled{opacity:.42}.section-title{font-size:18px;font-weight:850;margin:25px 2px 12px;letter-spacing:-.3px}.card{background:linear-gradient(145deg,#121617,#0e1112);border:1px solid var(--line);border-radius:19px;padding:16px;margin-bottom:11px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted)}.small{font-size:12px}.profile{display:flex;align-items:center;gap:13px}.avatar{width:53px;height:53px;border-radius:17px;background:#22292b;display:grid;place-items:center;font-size:23px;overflow:hidden;border:1px solid #30383a}.avatar img{width:100%;height:100%;object-fit:cover}.name{font-weight:800;font-size:17px}.tag{display:inline-block;background:#252c2e;color:#dce5e6;border:1px solid #394245;border-radius:9px;padding:5px 8px;font-size:10px;font-weight:800;letter-spacing:.5px}.item{display:flex;align-items:center;gap:12px}.item-icon{width:43px;height:43px;border-radius:14px;background:#1b2123;display:grid;place-items:center;font-size:21px;flex:none}.item-main{min-width:0;flex:1}.item-title{font-weight:750}.item-desc{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}.buy{background:#1b2224;border:1px solid #30393b;padding:9px 12px;border-radius:11px;font-weight:750;white-space:nowrap}.buy:disabled{opacity:.4}.nav{position:fixed;bottom:0;left:0;right:0;background:#080a0bed;border-top:1px solid #202628;backdrop-filter:blur(20px);display:flex;justify-content:center;z-index:5;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}.nav-inner{display:flex;width:min(560px,100%);justify-content:space-around}.nav button{background:transparent;color:#737d80;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 8px;min-width:54px}.nav button b{font-size:20px;font-weight:500}.nav button.active{color:#f0f4f4}.page{display:none}.page.active{display:block;animation:pageIn .25s ease}@keyframes pageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.notice{padding:12px 14px;border-radius:13px;margin-bottom:12px;background:#171d1f;font-size:13px;line-height:1.45}.notice.error{color:#ffb5b5;border:1px solid #633b3b}.notice.ok{color:#a5e8c8;border:1px solid #285342}.setting{padding:15px 0;border-bottom:1px solid var(--line)}.setting:last-child{border:0}.switch{width:47px;height:28px;border-radius:20px;background:#343b3d;padding:3px;transition:.2s;flex:none}.switch:after{content:"";display:block;width:22px;height:22px;background:#b9c2c4;border-radius:50%;transition:.2s}.switch.on{background:#d5dfe0}.switch.on:after{background:#111719;transform:translateX(19px)}.empty{text-align:center;padding:34px 15px;color:var(--muted);line-height:1.5}.premium{background:linear-gradient(145deg,#1b2022,#111415);border-color:#3b4446}.perk{font-size:13px;color:#c4cecf;padding:6px 0}.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#202729;border:1px solid #3a4548;padding:11px 16px;border-radius:12px;z-index:10;max-width:90%;text-align:center;box-shadow:0 8px 30px #0009}.welcome{position:fixed;inset:0;background:radial-gradient(ellipse at center,#171d1f,#050607 70%);display:flex;align-items:center;justify-content:center;z-index:20;transition:opacity .45s,visibility .45s}.welcome.hide{opacity:0;visibility:hidden}.welcome-inner{text-align:center;padding:25px;width:100%}.welcome-logo{font-size:12px;letter-spacing:5px;color:#899699;font-weight:800;margin-bottom:25px}.welcome-line{font-size:clamp(23px,6vw,32px);font-weight:850;letter-spacing:-.8px;min-height:42px}.cursor{display:inline-block;width:2px;height:25px;background:#e5eeee;margin-left:3px;vertical-align:-4px;animation:blink .7s steps(2) infinite}@keyframes blink{50%{opacity:0}}.welcome-sub{font-size:11px;letter-spacing:2px;color:#788487;margin-top:14px;opacity:0;transition:opacity .4s}.welcome-sub.show{opacity:1}.load-error{display:none}
-</style></head>
+:root{color-scheme:dark;--bg:#08090a;--card:#141618;--line:#272a2e;--text:#f3f4f5;--mut:#8d9298;--hi:#dfe2e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left}
+button:disabled{opacity:.45}button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+main{max-width:520px;margin:auto;padding:16px 14px calc(92px + env(safe-area-inset-bottom))}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:14px;font-weight:800;font-size:18px}
+h2{font-size:20px;margin:6px 2px 14px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:13px}
+.page{display:none}.page.on{display:block}
+.card{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:10px}
+.hero{background:linear-gradient(140deg,#2a2e33,#111315 75%);padding:24px 20px;border-radius:24px}
+.hero h1{margin:0 0 6px;font-size:28px;line-height:1.15;overflow-wrap:anywhere}
+.mut{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.grid .card{margin:0}.grid b{display:block}
+.btn{display:inline-block;background:var(--hi);color:#0c0d0e;border-radius:12px;padding:11px 15px;font-weight:750;text-align:center;white-space:nowrap}
+.wide{width:100%}.hero .btn{margin-top:16px}
+.ava{width:88px;height:88px;margin:4px auto 10px;border-radius:50%;border:2px solid #8d9298;background:#202326;display:grid;place-items:center;font-size:32px;overflow:hidden}
+.ava img{width:100%;height:100%;object-fit:cover}.center{text-align:center}
+.list{padding:2px 15px}.list>*{padding:14px 0;border-bottom:1px solid var(--line);width:100%}.list>:last-child{border:0}
+.sw{width:46px!important;height:27px;padding:3px!important;border-radius:20px;background:#34383d;flex:none}
+.sw:after{content:"";display:block;width:21px;height:21px;border-radius:50%;background:#b8bcc1;transition:.2s}
+.sw.on{background:var(--hi)}.sw.on:after{background:#101214;transform:translateX(19px)}
+.icon{font-size:24px;filter:grayscale(1)}.grow{flex:1;min-width:0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:#0e1012;border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:130px;text-align:center;color:#666c73;font-size:11px}
+nav svg{display:block;margin:0 auto 3px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+nav .on{color:var(--text)}
+#load{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:30px;text-align:center;background:radial-gradient(circle at 50% 35%,#24282c,#08090a 65%);transition:opacity .4s,visibility .4s}
+#load.hide{opacity:0;visibility:hidden}#load h1{margin:0;font-size:34px;overflow-wrap:anywhere}
+.bar{width:min(300px,80%);height:8px;border-radius:8px;background:#25292d;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--hi);animation:fill 4s ease forwards}@keyframes fill{from{width:0}to{width:100%}}
+#toast{position:fixed;left:16px;right:16px;bottom:90px;z-index:8;background:#2a2e33;border-radius:12px;padding:12px;text-align:center}
+#toast:empty{display:none}
+
+body{background:radial-gradient(120% 55% at 50% 0,#1d2125,#08090a 70%) fixed}
+.card{background:linear-gradient(160deg,#191c1f,#111315);border-color:#2a2e33;box-shadow:0 10px 24px #0006,inset 0 1px #ffffff0a}
+.card:active,.btn:active{transform:scale(.97)}.card,.btn{transition:transform .15s}
+header{justify-content:flex-start;min-height:40px}
+#back{width:40px;height:40px;border-radius:13px;background:#17191c;border:1px solid var(--line);display:grid;place-items:center}#back[hidden]{display:none}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#353a40,#1c1f23);border:1px solid #444a51;margin-bottom:12px}
+.row>.icon{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:14px;background:#23272b}
+.hero{position:relative;overflow:hidden;border-color:#3d4248}
+.hero:after{content:"";position:absolute;right:-70px;top:-80px;width:200px;height:200px;border-radius:50%;border:1px solid #ffffff1c;box-shadow:0 0 0 28px #ffffff08,0 0 0 60px #ffffff05;pointer-events:none}
+.hero .tile{margin:0 auto 12px;width:58px;height:58px}
+.btn{background:linear-gradient(#fff,#cdd1d6)}.btn.card{display:flex;justify-content:space-between;padding:17px}
+#perks div{padding:6px 0}.ava{box-shadow:0 0 0 7px #ffffff0a,0 0 34px #ffffff1c}
+nav{background:#0e1012e8;backdrop-filter:blur(16px)}nav button{padding:4px 0}nav .on svg{stroke-width:2.6}
+.page.on{animation:in .22s ease}@keyframes in{from{opacity:0;transform:translateX(12px)}}
+@media(prefers-reduced-motion:reduce){.page.on{animation:none}}
+input{width:100%;background:#0c0d0f;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px;font:inherit;font-size:16px;margin:8px 0}details summary{font-weight:700;cursor:pointer}details p{margin:10px 0 0}
+#sale{white-space:normal;text-align:left;padding:18px}#sale[hidden]{display:none}#sale b{display:block;font-size:21px}#sale span{font-size:13px}s{opacity:.55;margin-right:7px;font-weight:400}
+</style>
+</head>
 <body>
-<div class="welcome" id="welcome"><div class="welcome-inner"><div class="welcome-logo">WIX ASSISTANT</div><div class="welcome-line"><span id="typed"></span><i class="cursor"></i></div><div class="welcome-sub" id="welcomeSub">ТВОЁ ПРОСТРАНСТВО · ЗАГРУЗКА</div></div></div>
-<main class="app" id="app">
-<header class="top"><div class="brand">Wix <span>Assistant</span></div><div class="balance" id="balance">◈ —</div></header>
-<div id="message"></div>
-<section id="home" class="page active">
-<div class="hero"><div class="eyebrow">ТВОЁ ПРОСТРАНСТВО</div><h1 id="hello">Добро пожаловать</h1><p>Твой аккаунт, бонусы и возможности — в одном месте.</p><button class="primary" id="bonusBtn" onclick="claimBonus()">Получить бонус · 50 ◈</button></div>
-<div class="section-title">Аккаунт</div><div class="card"><div class="profile"><div class="avatar" id="avatar">W</div><div style="flex:1;min-width:0"><div class="name" id="userName">Получаем профиль…</div><div class="muted small" id="userHandle"></div><div style="margin-top:7px" id="premiumTag"></div></div></div><div class="row" style="margin-top:17px"><span class="muted small">ID аккаунта</span><b class="small" id="userId">—</b></div></div>
-<div class="section-title">Быстрый доступ</div><div class="card row"><div><b>Магазин</b><div class="muted small">Предметы и улучшения</div></div><button class="buy" onclick="showPage('shop')">Открыть →</button></div><div class="card row"><div><b>Premium</b><div class="muted small">Дополнительные возможности</div></div><button class="buy" onclick="showPage('premium')">Подробнее →</button></div>
+<div id="load"><h1>Wix Assistant</h1><div class="mut" id="greet">Твой помощник в Telegram</div><div class="bar"><i></i></div><div class="mut">Загрузка…</div></div>
+<main>
+<header><button id="back" aria-label="Назад" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span>Wix Assistant</span></header>
+
+<section class="page on" id="home">
+<button class="btn wide card" id="sale" data-go="premium" hidden></button>
+<div class="card hero"><h1 id="hello">Привет!</h1><div class="mut">Рад видеть тебя в Wix Assistant.</div></div>
+<div class="grid">
+<button class="card" data-go="profile"><span class="tile"><svg class="ic" viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-8 15-8 16 0"/></svg></span><b>Профиль</b><span class="mut">Твой аккаунт</span></button>
+<button class="card" data-go="shop"><span class="tile"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5zM9 8V6a3 3 0 016 0v2"/></svg></span><b>Магазин</b><span class="mut">Покупки за звёзды</span></button>
+<button class="card" data-go="premium"><span class="tile"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg></span><b>Premium</b><span class="mut">Больше возможностей</span></button>
+<button class="card" data-go="settings"><span class="tile"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg></span><b>Настройки</b><span class="mut">Персонализация</span></button>
+</div>
+<button class="card row" data-go="ref"><div><b>Пригласить друзей</b><div class="mut">3 друга = 3 дня Premium</div></div><span>›</span></button>
+<button class="card row" data-go="cmds"><div><b>Команды</b><div class="mut">Как писать и настроить</div></div><span>›</span></button>
+<div class="card row"><div><b>Твой аккаунт</b><div class="mut">ID: <span class="uid">—</span></div></div><span class="pill plan">FREE</span></div>
 </section>
-<section id="shop" class="page"><div class="section-title">Магазин</div><div class="notice">Покупки оплачиваются внутренними монетами ◈. Купленные товары сохраняются в аккаунте.</div><div id="shopList"></div></section>
-<section id="premium" class="page"><div class="section-title">Wix Premium</div><div class="card premium"><div class="tag">PREMIUM</div><h2 style="margin:12px 0 5px">Больше возможностей</h2><div class="muted small">Открой дополнительные преимущества аккаунта.</div><div id="perks" style="margin-top:14px"></div></div><div class="section-title">Тарифы</div><div id="plansList"></div><div id="premiumStatus"></div></section>
-<section id="notifications" class="page"><div class="row"><div class="section-title">Уведомления</div><button class="buy" onclick="clearNotifications()">Очистить</button></div><div id="notesList"><div class="empty">Уведомления появятся здесь.</div></div></section>
-<section id="settings" class="page"><div class="section-title">Настройки</div><div class="card"><div class="setting row"><div><b>Уведомления</b><div class="muted small">Показывать события в приложении</div></div><button class="switch" id="notifySwitch" aria-label="Уведомления" onclick="toggleSetting('notify')"></button></div><div class="setting row"><div><b>Виброотклик</b><div class="muted small">Вибрация при нажатиях</div></div><button class="switch" id="hapticsSwitch" aria-label="Виброотклик" onclick="toggleSetting('haptics')"></button></div></div><div class="card"><div class="row"><div><b>Обновить данные</b><div class="muted small">Повторно загрузить профиль</div></div><button class="buy" onclick="refresh(true)">Обновить ↻</button></div><div class="muted small" style="margin-top:14px">Wix Assistant · Mini App · v1.1</div></div></section>
+
+<section class="page" id="profile">
+<div class="center"><div class="ava" id="ava">W</div><h2 id="name">Профиль</h2></div>
+<div class="card list"><div class="row">Статус<span class="plan">FREE</span></div><div class="row">ID<span class="uid">—</span></div><div class="row">С нами с<span id="since">—</span></div></div>
+</section>
+
+<section class="page" id="shop"><h2>Магазин</h2><div id="items" class="mut">Загрузка…</div></section>
+
+<section class="page" id="premium">
+<div class="card hero center"><span class="tile"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg></span><h1>Wix Premium</h1><div class="mut" id="until">Открой больше возможностей</div></div>
+<div class="card" id="perks"></div><div id="plans"></div>
+</section>
+
+<section class="page" id="settings"><h2>Настройки</h2>
+<div class="card list"><div class="row">Уведомления<button class="sw" data-set="notify" aria-label="Уведомления"></button></div><div class="row">Виброотклик<button class="sw" data-set="haptics" aria-label="Виброотклик"></button></div><button class="row" data-go="cmds">Команды<span>›</span></button><button class="row" data-go="notes">История событий<span>›</span></button><button class="row" id="reload">Обновить данные<span>↻</span></button></div>
+</section>
+
+<section class="page" id="cmds"><h2>Команды</h2>
+<div class="card">Пишите команду в личном чате с собеседником, а не боту. Пример: <b class="px">.</b><b>целую</b><div class="mut">Можно после текста: привет <span class="px">.</span>целую</div></div>
+<div id="guide"></div>
+<h2>Настройка (Premium)</h2>
+<div class="card"><div class="mut">Префикс</div><div class="row"><input id="prefix" maxlength="3"><button class="btn" data-save="prefix">Сохранить</button></div>
+<div class="mut">Скорость анимаций, 0.5–3</div><div class="row"><input id="speed" inputmode="decimal"><button class="btn" data-save="speed">Сохранить</button></div></div>
+<div class="card"><b>Свои сокращения</b><div class="mut">Например: лв → люблю. Пустая команда удаляет сокращение.</div><input id="aname" placeholder="Сокращение"><input id="acmd" placeholder="Команда"><button class="btn wide" data-save="alias">Сохранить</button><div id="aliases"></div></div>
+</section>
+
+<section class="page" id="ref"><h2>Пригласить друзей</h2>
+<div class="card hero center"><h1 id="rcount">…</h1><div class="mut" id="rtext">Загрузка…</div></div>
+<div class="card"><div class="mut">Ваша ссылка</div><input id="rlink" readonly><button class="btn wide" id="share">Поделиться</button></div>
+<div class="card mut">Засчитываются друзья, которые впервые запустили бота по вашей ссылке. Не больше 30 друзей в месяц.</div>
+</section>
+
+<section class="page" id="notes"><div class="row"><h2>События</h2><button class="pill" id="clear">Очистить</button></div><div id="noteList"></div></section>
 </main>
-<nav class="nav"><div class="nav-inner"><button class="active" data-page="home" onclick="showPage('home')"><b>⌂</b>Главная</button><button data-page="shop" onclick="showPage('shop')"><b>▦</b>Магазин</button><button data-page="premium" onclick="showPage('premium')"><b>✦</b>Premium</button><button data-page="notifications" onclick="showPage('notifications')"><b>♧</b>События</button><button data-page="settings" onclick="showPage('settings')"><b>⚙</b>Настройки</button></div></nav>
+<div id="toast" role="status"></div>
+<nav>
+<button class="on" data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Главная</button>
+<button data-go="shop"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5zM9 8V6a3 3 0 016 0v2"/></svg>Магазин</button>
+<button data-go="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/></svg>Профиль</button>
+<button data-go="settings"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>Настройки</button>
+</nav>
 <script>
-const API=(window.WIX_API_URL||"https://wixassist.freesrv.com").replace(/\/$/,"");
-const tg=window.Telegram?.WebApp;let state=null,settings={notify:true,haptics:true},busy=false;
-if(tg){tg.ready();tg.expand();tg.setHeaderColor?.("#050607");tg.setBackgroundColor?.("#050607");}
-function el(id){return document.getElementById(id)}
-function toast(s){const n=document.createElement("div");n.className="toast";n.textContent=s;document.body.appendChild(n);setTimeout(()=>n.remove(),2700)}
-function msg(s,type="error"){el("message").innerHTML=s?'<div class="notice '+type+'">'+escapeHtml(s)+'</div>':""}
-function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function api(path,method="GET",data){if(!tg?.initData)throw Error("Открой Mini App через Telegram, а не обычную ссылку.");const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{const r=await fetch(API+path,{method,headers:{"Authorization":"tma "+tg.initData,"Content-Type":"application/json"},...(data?{body:JSON.stringify(data)}:{}),signal:controller.signal});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||"Ошибка сервера ("+r.status+")");return d}catch(e){if(e.name==="AbortError")throw Error("Сервер долго не отвечает. Попробуй обновить данные.");throw e}finally{clearTimeout(timer)}}
-function money(v){return Number(v||0).toLocaleString("ru-RU")+" ◈"}
-function render(){if(!state)return;const u=state.user||{};el("balance").textContent=money(state.balance);el("hello").textContent="Добро пожаловать, "+(u.username?"@"+u.username:(u.name||"пользователь").split(" ")[0]);el("userName").textContent=u.name||"Пользователь";el("userHandle").textContent=u.username?"@"+u.username:"Telegram аккаунт";el("userId").textContent=u.id||"—";el("avatar").innerHTML=u.photo?'<img src="'+escapeHtml(u.photo)+'">':escapeHtml((u.name||"W").slice(0,1).toUpperCase());el("premiumTag").innerHTML=state.premium_active?'<span class="tag">✦ PREMIUM АКТИВЕН</span>':'<span class="muted small">Обычный аккаунт</span>';el("bonusBtn").disabled=!state.bonus_ready;el("bonusBtn").textContent=state.bonus_ready?"Получить бонус · "+(state.premium_active?100:50)+" ◈":"Бонус уже получен";
-settings=state.settings||settings;for(const k of ["notify","haptics"])el(k+"Switch").classList.toggle("on",!!settings[k]);
-el("shopList").innerHTML=(state.shop||[]).map(x=>{const own=(state.owned||[]).includes(x.id);return '<div class="card item"><div class="item-icon">'+escapeHtml(x.icon)+'</div><div class="item-main"><div class="item-title">'+escapeHtml(x.title)+'</div><div class="item-desc">'+escapeHtml(x.desc)+'</div></div><button class="buy" '+(own?"disabled":"")+' onclick="buyItem(\''+escapeHtml(x.id)+'\')">'+(own?"Куплено":money(x.price))+'</button></div>'}).join("")||'<div class="empty">Магазин пока пуст.</div>';
-el("perks").innerHTML=(state.perks||[]).map(p=>'<div class="perk">✦ '+escapeHtml(p)+'</div>').join("");
-el("plansList").innerHTML=(state.plans||[]).map(p=>'<div class="card row"><div><b>'+escapeHtml(p.title)+'</b><div class="muted small">'+escapeHtml(p.note||"")+'</div>'+(p.best?'<div class="tag" style="margin-top:6px">ПОПУЛЯРНЫЙ</div>':"")+'</div><button class="buy" onclick="buyPlan(\''+escapeHtml(p.id)+'\')">'+money(p.price)+'</button></div>').join("")||'<div class="empty">Тарифы не настроены.</div>';
-el("premiumStatus").innerHTML=state.premium_active?'<div class="notice ok">Premium активен до '+new Date(state.premium_until*1000).toLocaleDateString("ru-RU")+'</div>':"";
+const API=(window.WIX_API_URL||"https://wixassist.freesrv.com").replace(/\/$/,""),tg=window.Telegram?.WebApp;
+const $=id=>document.getElementById(id),all=(q,f)=>document.querySelectorAll(q).forEach(f);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const money=v=>Number(v||0).toLocaleString("ru-RU")+" ⭐",date=t=>new Date(t*1000).toLocaleDateString("ru-RU");
+let S,busy=false,timer;
+tg?.ready();tg?.expand();tg?.setHeaderColor?.("#08090a");tg?.setBackgroundColor?.("#08090a");
+function toast(t){$("toast").textContent=t;clearTimeout(timer);timer=setTimeout(()=>$("toast").textContent="",3000)}
+async function api(path,data){
+ if(!tg?.initData)throw Error("Открой приложение через Telegram.");
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+ try{const r=await fetch(API+path,{method:data?"POST":"GET",headers:{Authorization:"tma "+tg.initData,"Content-Type":"application/json"},body:data&&JSON.stringify(data),signal:c.signal});
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||"Ошибка сервера "+r.status);return d
+ }catch(e){if(e.name==="AbortError"||e instanceof TypeError)throw Error("Нет связи с сервером. Обнови данные в настройках.");throw e}finally{clearTimeout(t)}
 }
-async function refresh(showError=false){try{const d=await api("/api/me");state=d;render();msg("");return true}catch(e){if(showError)toast(e.message);else msg(e.message);el("userName").textContent="Не удалось загрузить профиль";el("userHandle").textContent="Проверь подключение и нажми «Обновить»";el("shopList").innerHTML='<div class="empty">Данные пока недоступны.</div>';el("plansList").innerHTML='<div class="empty">Данные пока недоступны.</div>';return false}}
-async function action(fn){if(busy)return;busy=true;try{await fn();if(tg&&settings.haptics)tg.HapticFeedback?.notificationOccurred("success")}catch(e){toast(e.message);if(tg&&settings.haptics)tg.HapticFeedback?.notificationOccurred("error")}finally{busy=false}}
-function claimBonus(){action(async()=>{const d=await api("/api/bonus","POST",{});state=d.state;render();toast("Начислено "+money(d.amount))})}
-function buyItem(id){action(async()=>{const d=await api("/api/shop/buy","POST",{id});state=d.state;render();toast("Покупка успешно оформлена")})}
-function buyPlan(plan){action(async()=>{const d=await api("/api/premium/buy","POST",{plan});state=d.state;render();toast("Premium активирован")})}
-async function toggleSetting(k){if(busy)return;const previous=!!settings[k],next=!previous;settings[k]=next;el(k+"Switch").classList.toggle("on",next);try{const d=await api("/api/settings","POST",{[k]:next});state=d.state||state;settings=state?.settings||settings;for(const key of ["notify","haptics"])el(key+"Switch").classList.toggle("on",!!settings[key]);toast("Настройка сохранена")}catch(e){settings[k]=previous;el(k+"Switch").classList.toggle("on",previous);toast(e.message)}}
-async function loadNotes(){el("notesList").innerHTML='<div class="empty">Загружаем уведомления…</div>';try{const d=await api("/api/notifications");const a=d.items||[];el("notesList").innerHTML=a.length?a.map(n=>'<div class="card"><div class="row"><b>'+escapeHtml(n.title)+'</b><span class="muted small">'+new Date(n.ts*1000).toLocaleString("ru-RU")+'</span></div><div class="item-desc" style="font-size:14px;margin-top:9px">'+escapeHtml(n.text)+'</div></div>').join(""):'<div class="empty">Новых событий пока нет.</div>';await api("/api/notifications/read","POST",{})}catch(e){el("notesList").innerHTML='<div class="notice error">'+escapeHtml(e.message)+'</div>'}}
-function clearNotifications(){action(async()=>{await api("/api/notifications/clear","POST",{});await loadNotes();toast("Уведомления очищены")})}
-function showPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===p));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===p));if(p==="notifications")loadNotes();if(tg&&settings.haptics)tg.HapticFeedback?.selectionChanged()}
-async function intro(){const u=tg?.initDataUnsafe?.user||{};const nick=u.username?"@"+u.username:(u.first_name||"пользователь");const line="добро пожаловать "+nick;let i=0;await new Promise(resolve=>{const tick=()=>{el("typed").textContent=line.slice(0,i++);if(i<=line.length){setTimeout(tick,48)}else resolve()};tick()});el("welcomeSub").classList.add("show");await new Promise(r=>setTimeout(r,550));el("app").classList.add("ready");el("welcome").classList.add("hide")}
-intro();refresh();
-</script></body></html>
+function render(){
+ const u=S.user,nick=u.username?"@"+u.username:u.name;
+ $("hello").textContent="Привет, "+nick+"!";$("name").textContent=nick;
+ all(".uid",e=>e.textContent=u.id);all(".plan",e=>e.textContent=S.premium_active?"PREMIUM":"FREE");
+ $("since").textContent=date(S.created);
+ $("ava").innerHTML=u.photo?'<img alt="" src="'+esc(u.photo)+'">':esc(u.name.slice(0,1));
+ all(".sw",e=>e.classList.toggle("on",!!S.settings[e.dataset.set]));
+ $("items").innerHTML=S.shop.map(x=>{const own=S.owned.includes(x.id);return `<div class="card row"><span class="icon">${esc(x.icon)}</span><div class="grow"><b>${esc(x.title)}</b><div class="mut">${esc(x.desc)}</div></div><button class="btn" data-buy="${esc(x.id)}" ${own?"disabled":""}>${own?"Куплено":money(x.price)}</button></div>`}).join("")||"Магазин пока пуст.";
+ const sale=S.discount?.pct>0;$("sale").hidden=!sale;
+ if(sale)$("sale").innerHTML=`<b>Скидка ${+S.discount.pct}% на Premium</b><span>Действует до ${date(S.discount.until)}. Нажмите, чтобы посмотреть тарифы.</span>`;
+ $("perks").innerHTML=S.perks.filter(p=>!p.includes("бонус")).map(p=>"<div>✓ "+esc(p)+"</div>").join("");
+ $("until").textContent=S.premium_active?(S.premium_until>3e10?"Активен навсегда":"Активен до "+date(S.premium_until)):"Открой больше возможностей";
+ $("plans").innerHTML=S.plans.map(p=>`<button class="btn wide card" data-plan="${esc(p.id)}"><span>${esc(p.title)}</span><span>${p.base>p.price?"<s>"+money(p.base)+"</s>":""}${money(p.price)}</span></button>`).join("");
+}
+async function run(fn){
+ if(busy)return;busy=true;
+ try{await fn()}catch(e){toast(e.message)}finally{busy=false}
+}
+const post=(path,data,done)=>run(async()=>{const d=await api(path,data);S=d.state||d;render();if(done)toast(done);if(S.settings.haptics)tg?.HapticFeedback?.impactOccurred("light")});
+const load=()=>run(async()=>{S=await api("/api/me");render()});
+const G=[["Доброе","доброе утро, сладких снов, спокойной ночи, спасибо, др"],["Эмоции","извини, целую, грущу, смешно, жду, спишь?"],["Игры","кубик, монетка, шар вопрос, кто я, тролль"],["Полезное","калк 2+2, курс, выбор а, б, в, удалить 5, время Киев, время выкл"],["Романтика (Premium)","люблю, скучаю, обними, мы, секрет"],["Автоматизация (Premium)","афк, автоответ текст, привет текст, напомни 18:00 текст, через 10м текст"]];
+let C={prefix:".",aliases:{}};
+function showCmds(){
+ const p=esc(C.prefix);all(".px",e=>e.textContent=C.prefix);
+ $("guide").innerHTML=G.map(([t,l])=>`<details class="card"><summary>${t}</summary>${l.split(", ").reduce((a,x)=>(/^[а-в]$/.test(x)?a[a.length-1]+=", "+x:a.push(x),a),[]).map(x=>`<p>${p}${x}</p>`).join("")}</details>`).join("");
+ $("prefix").value=C.prefix;$("speed").value=C.speed??1;
+ $("aliases").innerHTML=Object.entries(C.aliases).map(([a,c])=>`<p>${p}${esc(a)} → ${p}${esc(c)}</p>`).join("")
+}
+const cmds=data=>run(async()=>{C=await api("/api/commands",data);showCmds();if(data)toast("Сохранено")});
+const ref=()=>run(async()=>{const r=await api("/api/referral");$("rlink").value=r.link;
+ $("rcount").textContent=r.count%r.need+" из "+r.need;
+ $("rtext").textContent="Ещё "+(r.need-r.count%r.need)+" до +"+r.days+" дней Premium. Всего приглашено: "+r.count});
+const pay=(kind,id)=>run(async()=>{const d=await api("/api/invoice",{kind,id});tg.openInvoice(d.invoice_link,status=>{if(status==="paid"){toast("Оплата прошла");setTimeout(load,2000)}else if(status==="failed")toast("Оплата не прошла")})});
+async function notes(){
+ const a=(await api("/api/notifications")).items;
+ $("noteList").innerHTML=a.map(n=>`<div class="card"><b>${esc(n.title)}</b><div>${esc(n.text)}</div><div class="mut">${date(n.ts)}</div></div>`).join("")||'<div class="mut">Событий пока нет.</div>';
+ await api("/api/notifications/read",{})
+}
+let cur="home";const hist=[];
+function back(){go(hist.pop()||"home",true)}
+tg?.BackButton?.onClick(back);
+function go(p,isBack){
+ if(p===cur)return;if(!isBack)hist.push(cur);cur=p;if(p==="home")hist.length=0;
+ $("back").hidden=p==="home";tg?.BackButton?.[p==="home"?"hide":"show"]();
+ all(".page",e=>e.classList.toggle("on",e.id===p));all("nav button",e=>e.classList.toggle("on",e.dataset.go===p));
+ scrollTo(0,0);if(p==="notes")run(notes);if(p==="ref")ref();if(p==="cmds"){showCmds();cmds()}
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(b.id==="back")back();
+ else if(d.go)go(d.go);
+ else if(b.id==="share"){if($("rlink").value)tg.openTelegramLink("https://t.me/share/url?url="+encodeURIComponent($("rlink").value)+"&text="+encodeURIComponent("Попробуй Wix Assistant"))}
+ else if(d.save)cmds(d.save==="alias"?{name:$("aname").value,cmd:$("acmd").value}:{[d.save]:$(d.save).value});
+ else if(d.buy)pay("shop",d.buy);
+ else if(d.plan)pay("premium",d.plan);
+ else if(d.set&&S)post("/api/settings",{[d.set]:!S.settings[d.set]});
+ else if(b.id==="reload")load();
+ else if(b.id==="clear")run(async()=>{await api("/api/notifications/clear",{});await notes()})
+});
+const me=tg?.initDataUnsafe?.user;
+if(me)$("greet").textContent="Добро пожаловать, "+(me.username?"@"+me.username:me.first_name)+"!";
+load();setTimeout(()=>$("load").classList.add("hide"),4200);
+</script>
+</body>
+</html>
